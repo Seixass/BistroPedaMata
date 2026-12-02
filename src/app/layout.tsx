@@ -18,6 +18,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  // Versão de demonstração (NEXT_PUBLIC_DEMO=1) não deve ser indexada.
+  robots: process.env.NEXT_PUBLIC_DEMO === "1" ? { index: false, follow: false } : undefined,
   title: "Bistrô Ipê da Mata · Restaurante e eventos em Antares, Maceió",
   description:
     "Massas, frutos do mar e carnes nobres à la carte, em um espaço amplo e reservado em Antares, Maceió. Reservas pelo WhatsApp e eventos: casamentos, batizados, noivados e confraternizações.",

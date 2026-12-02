@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { MenuApp } from "@/components/menu/MenuApp";
+import { DemoBadge } from "@/components/DemoBadge";
 
 export const metadata: Metadata = {
   title: "Cardápio · Bistrô Ipê da Mata",
@@ -18,5 +19,10 @@ export default async function CardapioPage({
   const { mesa } = await searchParams;
   const raw = Array.isArray(mesa) ? mesa[0] : mesa;
   const table = raw && /^[A-Za-z0-9-]{1,6}$/.test(raw) ? raw : undefined;
-  return <MenuApp table={table} />;
+  return (
+    <>
+      <MenuApp table={table} />
+      <DemoBadge />
+    </>
+  );
 }
